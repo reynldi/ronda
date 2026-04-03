@@ -56,7 +56,7 @@ fn write_exclude_regex_file(excludes: &[String]) -> Result<Option<PathBuf>> {
     lines.sort();
     lines.dedup();
     let path = std::env::temp_dir().join(format!(
-        "employee-security-audit-exclude-{}.txt",
+        "security-audit-exclude-{}.txt",
         std::process::id()
     ));
     std::fs::write(&path, lines.join("\n") + "\n")

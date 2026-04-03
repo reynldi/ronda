@@ -1,7 +1,7 @@
-# Employee security audit — build & run
+# Security audit — build & run
 # Usage:
 #   make build          # debug build
-#   make release        # optimized binary → target/release/employee-security-audit
+#   make release        # optimized binary → target/release/security-audit
 #   make run            # cargo run (debug) with CONFIG
 #   make run-release    # run release binary
 # Override config: make run CONFIG=config.quicktest.toml
@@ -12,7 +12,7 @@
 CARGO          ?= cargo
 CONFIG         ?= config.toml
 RUN_ARGS       ?=
-RELEASE_BINARY := target/release/employee-security-audit
+RELEASE_BINARY := target/release/security-audit
 
 .DEFAULT_GOAL := help
 

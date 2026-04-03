@@ -1,4 +1,4 @@
-# Employee security audit
+# Ronda - Audit with clarity
 
 Cross-platform CLI to scan an endpoint for **policy keywords**, **sensitive hosts/IPs/CIDRs**, **credential patterns**, optional **[TruffleHog](https://github.com/trufflesecurity/trufflehog)** integration, **malware** heuristics / MalwareBazaar lookups, and **light DLP** heuristics. It writes **HTML** and **masked JSON** reports and can POST the JSON to an HTTP endpoint.
 
@@ -59,10 +59,10 @@ cp config.toml.example config.toml
 # Edit config.toml: set [paths].include, [keywords], [sensitive_hosts], etc.
 
 cargo build --release
-./target/release/employee-security-audit --config config.toml
+./target/release/security-audit --config config.toml
 ```
 
-Reports are written to paths in `[report]` (default: `./employee-security-audit-report.html` and `.json`).
+Reports are written to paths in `[report]` (default: `./security-audit-report.html` and `.json`).
 
 ### Using Make
 

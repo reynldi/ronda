@@ -116,9 +116,9 @@ enable_heuristics = true
 hash_extensions = [".exe", ".dll", ".sys", ".scr", ".com", ".bat", ".cmd", ".ps1", ".vbs", ".js", ".jar", ".app", ".dylib", ".so"]
 
 [report]
-output_html_path = "./employee-security-audit-report.html"
+output_html_path = "./security-audit-report.html"
 # Write additional JSON next to HTML (masked).
-output_json_path = "./employee-security-audit-report.json"
+output_json_path = "./security-audit-report.json"
 
 # Legacy flag; partial previews are controlled by CLI --no-include-secrets and fields below.
 mask_secrets = true

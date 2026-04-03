@@ -237,7 +237,7 @@ fn default_hash_extensions() -> Vec<String> {
 }
 
 fn default_json_path() -> String {
-    "./employee-security-audit-report.json".into()
+    "./security-audit-report.json".into()
 }
 
 fn default_secret_preview_edge() -> usize {
@@ -359,7 +359,7 @@ impl Default for MalwareConfig {
 impl Default for ReportConfig {
     fn default() -> Self {
         Self {
-            output_html_path: "./employee-security-audit-report.html".into(),
+            output_html_path: "./security-audit-report.html".into(),
             output_json_path: default_json_path(),
             mask_secrets: true,
             secret_preview_prefix_chars: default_secret_preview_edge(),

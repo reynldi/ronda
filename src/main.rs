@@ -1,23 +1,23 @@
 use anyhow::{Context, Result};
 use clap::Parser;
-use employee_security_audit::config::Config;
-use employee_security_audit::dedupe;
-use employee_security_audit::env_findings;
-use employee_security_audit::env_scan;
-use employee_security_audit::http_post;
-use employee_security_audit::report;
-use employee_security_audit::scan;
-use employee_security_audit::software;
-use employee_security_audit::summary;
-use employee_security_audit::trufflehog;
-use employee_security_audit::types::AuditReport;
+use security_audit::config::Config;
+use security_audit::dedupe;
+use security_audit::env_findings;
+use security_audit::env_scan;
+use security_audit::http_post;
+use security_audit::report;
+use security_audit::scan;
+use security_audit::software;
+use security_audit::summary;
+use security_audit::trufflehog;
+use security_audit::types::AuditReport;
 use std::path::PathBuf;
 use std::sync::atomic::AtomicUsize;
 use std::time::Instant;
 
 #[derive(Parser, Debug)]
-#[command(name = "employee-security-audit")]
-#[command(about = "Cross-platform employee endpoint security audit (run with elevated rights for full disk access).")]
+#[command(name = "security-audit")]
+#[command(about = "Cross-platform security audit (run with elevated rights for full disk access).")]
 struct Cli {
     /// Path to config.toml
     #[arg(long, default_value = "config.toml")]

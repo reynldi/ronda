@@ -1,8 +1,8 @@
 [package]
-name = "employee-security-audit"
+name = "security-audit"
 version = "0.1.0"
 edition = "2021"
-description = "Cross-platform employee endpoint security audit scanner"
+description = "Cross-platform security audit scanner for endpoints"
 license = "MIT OR Apache-2.0"
 rust-version = "1.74"
 

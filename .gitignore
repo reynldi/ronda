@@ -6,8 +6,8 @@
 /config.toml
 
 # Generated audit reports (may contain sensitive paths or previews)
-/employee-security-audit-report.html
-/employee-security-audit-report.json
+/security-audit-report.html
+/security-audit-report.json
 /audit-test-out.html
 /audit-test-out.json
 
