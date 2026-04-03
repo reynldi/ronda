@@ -1,0 +1,19 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Local config (copy from config.toml.example)
+/config.toml
+
+# Generated audit reports (may contain sensitive paths or previews)
+/employee-security-audit-report.html
+/employee-security-audit-report.json
+/audit-test-out.html
+/audit-test-out.json
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~

@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "hostname": "demo-workstation",
+  "os": "linux x86_64 (demo-workstation)",
+  "scan_started_at": "2026-01-15T10:00:00Z",
+  "scan_finished_at": "2026-01-15T10:00:42Z",
+  "duration_ms": 42000,
+  "masked": true,
+  "findings": [
+    {
+      "filename": ".env",
+      "filepath": "/home/demo/projects/sample-app/.env",
+      "contains_keyword": true,
+      "keywords_matched": [
+        "API_KEY"
+      ],
+      "compromised_type": "env_file_sensitive_host",
+      "detail_masked": "Sensitive host/IP from policy: host:internal.example.invalid",
+      "detail_full": null,
+      "line_hint": null,
+      "source": "filesystem",
+      "severity": "medium",
+      "confidence": "medium",
+      "trufflehog_verified": null
+    },
+    {
+      "filename": "config.yml",
+      "filepath": "/home/demo/projects/sample-app/config.yml",
+      "contains_keyword": false,
+      "keywords_matched": [],
+      "compromised_type": "trufflehog_credential",
+      "detail_masked": "TruffleHog detector=Generic detector verified=false secret_preview=****abcd",
+      "detail_full": null,
+      "line_hint": 12,
+      "source": "trufflehog",
+      "severity": "medium",
+      "confidence": "medium",
+      "trufflehog_verified": false
+    },
+    {
+      "filename": "(environment)",
+      "filepath": "(environment)",
+      "contains_keyword": true,
+      "keywords_matched": [
+        "TOKEN"
+      ],
+      "compromised_type": "keyword_in_environment",
+      "detail_masked": "Keyword(s) [TOKEN] matched in the **value** of `DEMO_APP_FLAGS` (value length 24 chars). The variable name does not contain the keyword — inspect the value locally: printenv DEMO_APP_FLAGS   (macOS/Linux) or echo %DEMO_APP_FLAGS%   (Windows cmd).",
+      "detail_full": null,
+      "line_hint": null,
+      "source": "environment",
+      "severity": "low",
+      "confidence": "medium",
+      "trufflehog_verified": null
+    },
+    {
+      "filename": "notes.txt",
+      "filepath": "/home/demo/Documents/notes.txt",
+      "contains_keyword": false,
+      "keywords_matched": [],
+      "compromised_type": "jwt_like_pattern",
+      "detail_masked": "JWT-shaped token (three base64url segments)",
+      "detail_full": null,
+      "line_hint": null,
+      "source": "filesystem",
+      "severity": "medium",
+      "confidence": "low",
+      "trufflehog_verified": null
+    }
+  ],
+  "software": [
+    {
+      "name": "Demo Browser",
+      "version": "120.0.0",
+      "publisher": "Example Org",
+      "source": "package_db"
+    },
+    {
+      "name": "Demo Editor",
+      "version": "1.84.0",
+      "publisher": "Example Editor Inc",
+      "source": "package_db"
+    }
+  ],
+  "environment_scan": {
+    "vars_scanned": 48,
+    "keyword_hits_in_env": [
+      {
+        "var_name": "DEMO_APP_FLAGS",
+        "keywords_matched": [
+          "TOKEN"
+        ],
+        "value_length_chars": 24
+      }
+    ],
+    "sensitive_host_hits_in_env": [
+      {
+        "var_name": "DEMO_API_BASE",
+        "matched_target": "host:internal.example.invalid"
+      }
+    ]
+  },
+  "summary": {
+    "total_findings": 4,
+    "dedupe_removed": 0,
+    "by_compromised_type": {
+      "\"env_file_sensitive_host\"": 1,
+      "\"trufflehog_credential\"": 1,
+      "\"keyword_in_environment\"": 1,
+      "\"jwt_like_pattern\"": 1
+    },
+    "by_severity": {
+      "\"low\"": 1,
+      "\"medium\"": 3
+    },
+    "by_source": {
+      "\"filesystem\"": 2,
+      "\"trufflehog\"": 1,
+      "\"environment\"": 1
+    },
+    "trufflehog_verified_count": 0
+  }
+}
+

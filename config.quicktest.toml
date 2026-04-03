@@ -1,0 +1,40 @@
+schema_version = 1
+
+[keywords]
+case_insensitive = true
+terms = ["test_keyword"]
+
+[sensitive_hosts]
+ips = ["127.0.0.1"]
+hosts = ["localhost"]
+
+[paths]
+include = ["."]
+# If `include` is only ".", keep exclude_config_parent=false or every file under cwd is skipped.
+# Use exclude_config_parent=true when scanning wider roots (e.g. a home directory) to omit this tool's folder.
+exclude_config_parent = false
+exclude = ["target"]
+
+[trufflehog]
+# Set true when `trufflehog` is on PATH to delegate credential detection to TruffleHog.
+enabled = false
+
+[scan]
+max_file_size_bytes = 1048576
+binary_sample_bytes = 4096
+max_files = 500
+
+[http]
+endpoint = ""
+timeout_seconds = 30
+fail_on_http_error = false
+
+[malware]
+malware_bazaar_api_key = ""
+max_hash_lookups = 0
+enable_heuristics = true
+
+[report]
+output_html_path = "./audit-test-out.html"
+output_json_path = "./audit-test-out.json"
+mask_secrets = true

@@ -1,0 +1,129 @@
+# Copy to `config.toml` (or pass `--config path`). Adjust all sections for your environment.
+# Keywords: case-insensitive substring search in file contents and env var values.
+schema_version = 1
+
+[keywords]
+case_insensitive = true
+terms = ["API_KEY", "SECRET", "TOKEN", "PASSWORD"]
+# Skip keyword matching on these env var *names* (values are usually paths duplicating disk scan).
+# Default includes CARGO_MANIFEST_*, PWD, OLDPWD. Add more if needed (e.g. "PATH", "HOME").
+exclude_env_vars = [
+    "CARGO_MANIFEST_DIR",
+    "CARGO_MANIFEST_PATH",
+    "PWD",
+    "OLDPWD",
+]
+
+# IPs, hostnames, CIDR ranges, and AWS account IDs (in ARNs) to flag in .env, environment, or file content.
+[sensitive_hosts]
+ips = ["10.0.0.1", "192.168.1.1"]
+hosts = ["internal.example.invalid"]
+# Any IPv4 in text that falls inside these ranges is flagged (e.g. internal-only networks).
+cidrs = ["10.0.0.0/8", "172.16.0.0/12"]
+# 12-digit account IDs; `arn:aws:...:123456789012:...` matching these is flagged.
+aws_account_ids = []
+
+# Named regex patterns (org-specific URLs, internal hosts, etc.).
+[patterns]
+# [[patterns.custom]]
+# name = "internal_api"
+# regex = "https://api\\.corp\\.example\\.com/\\S+"
+
+# Roots to scan. Use OS-appropriate paths.
+# - macOS / Linux: e.g. "/", "/Users", "/home"
+# - Windows: "C:\\", "D:\\" (escape backslashes in TOML)
+#
+# exclude_cwd: skip the shell's current working directory (canonical path).
+# exclude_config_parent: skip the folder that contains config.toml (your packaged project / audit bundle).
+[paths]
+include = ["."]
+exclude_config_parent = false
+exclude_cwd = false
+exclude = [
+    "/proc",
+    "/sys",
+    "/dev",
+    "/run",
+    "/snap",
+    "/Volumes/.timemachine",
+    "/Library/Application Support/com.apple.TimeMachine",
+    "/System/Volumes/Data/private/var/vm",
+    "node_modules",
+    ".git/objects",
+    "target/release/deps",
+]
+
+# Credential detection via TruffleHog subprocess (recommended).
+# Install: https://github.com/trufflesecurity/trufflehog — e.g. `brew install trufflehog` or release binary on PATH.
+# When enabled, built-in AWS/GCP/GitHub regex detectors in the file walker are skipped (TruffleHog covers them with verification).
+[trufflehog]
+enabled = true
+binary = "trufflehog"
+timeout_seconds = 7200
+extra_args = []
+verify_secrets = true
+# Use only "verified" to require live API confirmation (fewer false positives). See TruffleHog docs.
+results = "verified,unverified,unknown"
+# Comma list for TruffleHog --exclude-detectors (e.g. GoogleGeminiAPIKey often false-positives in saved HTML with AIza… placeholders).
+exclude_detectors = []
+# If true, drop findings with Verified=false. Do not combine with verify_secrets=false or everything may be unverified.
+skip_unverified = false
+# Drop TruffleHog hits whose file path contains any of these (e.g. "/Downloads/" or ".htm").
+exclude_path_substrings = []
+
+[scan]
+# Skip reading files larger than this (bytes).
+max_file_size_bytes = 5242880
+# For binary files, scan this many leading bytes for patterns.
+binary_sample_bytes = 8192
+# Optional cap on number of files (0 = unlimited).
+max_files = 0
+
+# Light DLP heuristics on text files (JWT-shaped tokens, high-entropy base64-like runs).
+[scan.dlp]
+enable_jwt_detection = true
+enable_high_entropy_base64 = true
+min_base64_length = 48
+entropy_threshold = 4.2
+
+# Large export-like files under user paths (Downloads/Desktop/Documents). Disabled by default (high min size).
+[scan.exports]
+enabled = false
+min_size_bytes = 10000000
+extensions = [".csv", ".xlsx", ".sql"]
+path_substrings = ["Downloads", "Desktop", "Documents"]
+
+# Unix: flag SSH private keys under .ssh/ that are group- or world-readable.
+[scan.ssh]
+check_world_readable_private_keys = true
+
+[http]
+# POST masked JSON report after HTML is written (empty = skip POST).
+endpoint = ""
+# Optional: Authorization: Bearer <token>
+bearer_token = ""
+timeout_seconds = 120
+# Fail the run if HTTP POST fails (default: false; report still saved locally).
+fail_on_http_error = false
+
+[malware]
+# Optional: https://bazaar.abuse.ch/ — register for a free API key.
+malware_bazaar_api_key = ""
+# Query abuse.ch MalwareBazaar for SHA-256 of candidate files (rate-limited; use sparingly).
+max_hash_lookups = 50
+enable_heuristics = true
+# Extensions to always hash for MalwareBazaar lookup (if under size limit).
+hash_extensions = [".exe", ".dll", ".sys", ".scr", ".com", ".bat", ".cmd", ".ps1", ".vbs", ".js", ".jar", ".app", ".dylib", ".so"]
+
+[report]
+output_html_path = "./employee-security-audit-report.html"
+# Write additional JSON next to HTML (masked).
+output_json_path = "./employee-security-audit-report.json"
+
+# Legacy flag; partial previews are controlled by CLI --no-include-secrets and fields below.
+mask_secrets = true
+# How many characters to show at the start/end of detected secrets (default 4; use 3 if you prefer).
+secret_preview_prefix_chars = 4
+secret_preview_suffix_chars = 4
+# Collapse duplicate findings (same path, type, masked detail).
+dedupe_findings = true

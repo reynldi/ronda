@@ -1,0 +1,32 @@
+[package]
+name = "employee-security-audit"
+version = "0.1.0"
+edition = "2021"
+description = "Cross-platform employee endpoint security audit scanner"
+license = "MIT OR Apache-2.0"
+rust-version = "1.74"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+chrono = { version = "0.4", features = ["serde"] }
+hostname = "0.4"
+ipnet = "2"
+once_cell = "1"
+rayon = "1"
+regex = "1"
+reqwest = { version = "0.12", features = ["json", "rustls-tls", "blocking"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+toml = "0.8"
+walkdir = "2"
+wait-timeout = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.52"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

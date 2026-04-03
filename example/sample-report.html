@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Security Audit Result</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 24px; color: #111; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { border: 1px solid #ccc; padding: 8px; vertical-align: top; }
+th { background: #f4f4f4; text-align: left; }
+pre { white-space: pre-wrap; margin: 0; font-size: 12px; }
+pre.full { max-height: 200px; overflow: auto; background: #fafafa; }
+h1 { font-size: 1.25rem; }
+.meta { color: #444; margin-bottom: 16px; }
+</style>
+</head>
+<body>
+<h1>Security Audit Result</h1>
+<div class="meta">
+<p><strong>Hostname:</strong> demo-workstation</p>
+<p><strong>OS:</strong> linux x86_64 (demo-workstation)</p>
+<p><strong>Started:</strong> 2026-01-15T10:00:00Z &nbsp; <strong>Finished:</strong> 2026-01-15T10:00:42Z</p>
+<p><strong>Duration:</strong> 42000 ms &nbsp; <strong>Masked:</strong> true</p>
+<p><strong>Environment variables scanned:</strong> 48</p>
+</div>
+<h2>Audit summary</h2>
+<pre class="full">{
+  &quot;total_findings&quot;: 4,
+  &quot;dedupe_removed&quot;: 0,
+  &quot;by_compromised_type&quot;: {
+    &quot;\&quot;env_file_sensitive_host\&quot;&quot;: 1,
+    &quot;\&quot;trufflehog_credential\&quot;&quot;: 1,
+    &quot;\&quot;keyword_in_environment\&quot;&quot;: 1,
+    &quot;\&quot;jwt_like_pattern\&quot;&quot;: 1
+  },
+  &quot;by_severity&quot;: {
+    &quot;\&quot;low\&quot;&quot;: 1,
+    &quot;\&quot;medium\&quot;&quot;: 3
+  },
+  &quot;by_source&quot;: {
+    &quot;\&quot;filesystem\&quot;&quot;: 2,
+    &quot;\&quot;trufflehog\&quot;&quot;: 1,
+    &quot;\&quot;environment\&quot;&quot;: 1
+  },
+  &quot;trufflehog_verified_count&quot;: 0
+}</pre>
+<h2>Environment — policy keyword hits</h2>
+<ul><li><code>DEMO_APP_FLAGS</code> (value 24 chars) — keywords [&quot;TOKEN&quot;] — <code>printenv DEMO_APP_FLAGS</code></li></ul>
+<h2>Environment — sensitive host/IP hits</h2>
+<ul><li><code>DEMO_API_BASE</code> — host:internal.example.invalid — <code>printenv DEMO_API_BASE</code></li></ul>
+<h2>File &amp; credential findings</h2>
+<p class="meta">Details use partial secret previews (first/last chars) unless you run with <code>--no-include-secrets</code>. Tune via <code>[report].secret_preview_*_chars</code> in config.</p>
+<table>
+<thead><tr>
+<th>Filename</th><th>Filepath</th><th>Contains keyword</th><th>Keywords</th><th>Compromised type</th><th>Source</th><th>Severity</th><th>Confidence</th><th>TH verified</th><th>Detail (masked / partial preview)</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>.env</td>
+<td>/home/demo/projects/sample-app/.env</td>
+<td>true</td>
+<td>[&quot;API_KEY&quot;]</td>
+<td>&quot;env_file_sensitive_host&quot;</td>
+<td>&quot;filesystem&quot;</td>
+<td>&quot;medium&quot;</td>
+<td>&quot;medium&quot;</td>
+<td>—</td>
+<td><pre>Sensitive host/IP from policy: host:internal.example.invalid</pre></td>
+</tr>
+<tr>
+<td>config.yml</td>
+<td>/home/demo/projects/sample-app/config.yml</td>
+<td>false</td>
+<td>[]</td>
+<td>&quot;trufflehog_credential&quot;</td>
+<td>&quot;trufflehog&quot;</td>
+<td>&quot;medium&quot;</td>
+<td>&quot;medium&quot;</td>
+<td>false</td>
+<td><pre>TruffleHog detector=Generic detector verified=false secret_preview=****abcd</pre></td>
+</tr>
+<tr>
+<td>(environment)</td>
+<td>(environment)</td>
+<td>true</td>
+<td>[&quot;TOKEN&quot;]</td>
+<td>&quot;keyword_in_environment&quot;</td>
+<td>&quot;environment&quot;</td>
+<td>&quot;low&quot;</td>
+<td>&quot;medium&quot;</td>
+<td>—</td>
+<td><pre>Keyword(s) [TOKEN] matched in the **value** of `DEMO_APP_FLAGS` (value length 24 chars). The variable name does not contain the keyword — inspect the value locally: printenv DEMO_APP_FLAGS   (macOS/Linux) or echo %DEMO_APP_FLAGS%   (Windows cmd).</pre></td>
+</tr>
+<tr>
+<td>notes.txt</td>
+<td>/home/demo/Documents/notes.txt</td>
+<td>false</td>
+<td>[]</td>
+<td>&quot;jwt_like_pattern&quot;</td>
+<td>&quot;filesystem&quot;</td>
+<td>&quot;medium&quot;</td>
+<td>&quot;low&quot;</td>
+<td>—</td>
+<td><pre>JWT-shaped token (three base64url segments)</pre></td>
+</tr>
+</tbody>
+</table>
+<h2>Installed software (sample)</h2>
+<table>
+<thead><tr><th>Name</th><th>Version</th><th>Publisher</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Demo Browser</td><td>120.0.0</td><td>Example Org</td><td>package_db</td></tr>
+<tr><td>Demo Editor</td><td>1.84.0</td><td>Example Editor Inc</td><td>package_db</td></tr>
+</tbody>
+</table>
+</body>
+</html>
